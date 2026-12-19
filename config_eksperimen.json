@@ -1,0 +1,64 @@
+{
+  "timestamp_wib": "2026-12-18T16:32:29.843661",
+  "git_commit": "BELUM_DI_COMMIT",
+  "os": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD",
+  "ram_gb": 23.35,
+  "python_version": "3.13.3",
+  "warmup": {
+    "n": 1000,
+    "q": 50,
+    "recorded": false
+  },
+  "pairing_design": "paired multi-seed per trial (data dan kueri identik untuk A & B); urutan A_then_B/B_then_A bergantian",
+  "trials_per_config": 30,
+  "hit_miss_policy": "alokasi terstratifikasi agregat 80% hit : 20% miss lintas 30 run (kolom actual_hits & actual_misses dicatat)",
+  "experiments": {
+    "EXP-SCALE-01": {
+      "file": "raw_scale_exp01.csv",
+      "rows": 90,
+      "scales": [
+        100,
+        1000,
+        10000
+      ],
+      "q": 500,
+      "dataset_seed_formula": "42 + trial_idx (0..29)",
+      "query_seed_formula": "100 + trial_idx (0..29)"
+    },
+    "EXP-BEP-01": {
+      "file": "raw_bep_exp01.csv",
+      "rows": 750,
+      "n": 10000,
+      "q_values": [
+        1,
+        10,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        35,
+        40,
+        45,
+        50,
+        100,
+        500,
+        1000
+      ],
+      "dataset_seed_formula": "42 + trial_idx (0..29)",
+      "query_seed_formula": "5000 + q * 100 + trial_idx (0..29)"
+    }
+  }
+}
